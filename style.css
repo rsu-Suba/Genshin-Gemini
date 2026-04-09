@@ -1,0 +1,367 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* HUD Currency */
+#currency-hud {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.5);
+    padding: 10px 15px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    border: 1px solid #ffcc00;
+    z-index: 100;
+}
+
+/* Resonance UI */
+#resonance-ui {
+    position: absolute;
+    right: 20px;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-end;
+}
+
+.resonance-tag {
+    background: rgba(0, 0, 0, 0.6);
+    color: #ffcc00;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    border-left: 3px solid #ffcc00;
+    text-shadow: 1px 1px 1px black;
+}
+
+/* Dialogue UI */
+#dialogue-ui {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 800px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 20px;
+    color: white;
+    display: none;
+    flex-direction: column;
+    z-index: 400;
+}
+
+#dialogue-name {
+    color: #ffcc00;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+}
+
+#dialogue-text {
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 60px;
+}
+
+#dialogue-hint {
+    align-self: flex-end;
+    font-size: 12px;
+    opacity: 0.6;
+    margin-top: 10px;
+}
+
+/* Interaction Prompt */
+#interact-prompt {
+    position: absolute;
+    top: 55%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 16px;
+    border-radius: 4px;
+    color: #333;
+    font-weight: bold;
+    display: none;
+    z-index: 50;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Inventory UI */
+#inventory-ui {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 400px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    color: white;
+    padding: 20px;
+    display: none;
+    flex-direction: column;
+    z-index: 200;
+    backdrop-filter: blur(5px);
+}
+
+.bag-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 10px;
+}
+
+.bag-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.close-hint {
+    margin-top: auto;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* Map UI */
+#map-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+    color: white;
+}
+
+#map-container {
+    width: 80vh;
+    height: 80vh;
+    border: 5px solid #aa8800;
+    border-radius: 10px;
+    background: #222;
+}
+
+#info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 4px;
+    color: #fff;
+    pointer-events: none;
+    font-size: 14px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+#stamina-container {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    width: 200px;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    transform: translateX(-50%);
+    display: block; /* Always show in this design */
+}
+
+/* Player HP UI */
+#player-hp-container {
+    position: absolute;
+    bottom: 55px;
+    left: 50%;
+    width: 350px;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+#player-hp-bar {
+    width: 100%;
+    height: 12px;
+    background: #50af49; /* Genshin green */
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(80, 175, 73, 0.5);
+    border: 1px solid rgba(0,0,0,0.3);
+}
+
+#player-name {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px black;
+    margin-top: 4px;
+}
+
+/* Minimap UI */
+#minimap-border {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 150px;
+    height: 150px;
+    border: 4px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Enemy Floating HP Bars */
+.enemy-hp-container {
+    position: absolute;
+    width: 60px;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid white;
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.enemy-hp-bar {
+    width: 100%;
+    height: 100%;
+    background: #ff4d4d;
+    border-radius: 2px;
+}
+
+/* Damage Numbers */
+.damage-number {
+    position: absolute;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    pointer-events: none;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.8);
+    transform: translate(-50%, -50%);
+    z-index: 100;
+}
+
+.reaction-text {
+    position: absolute;
+    font-size: 16px;
+    font-weight: bold;
+    font-style: italic;
+    color: #fff;
+    text-shadow: 1px 1px 2px #000;
+    pointer-events: none;
+    z-index: 101;
+}
+
+/* Party UI */
+#party-ui {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.party-slot {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    transition: all 0.2s;
+}
+
+.party-slot.active {
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    border-color: #fff;
+    transform: scale(1.1);
+}
+
+/* Combat UI */
+#combat-ui {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.skill-btn {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+}
+
+.skill-btn.main-atk {
+    width: 90px;
+    height: 90px;
+    font-size: 24px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: height 0.1s linear;
+}
+
+#burst-energy {
+    background: rgba(255, 236, 61, 0.4);
+}
+
+#skill-cooldown {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+canvas {
+#stamina-bar {
+    width: 100%;
+    height: 100%;
+    background: #ffec3d; /* Yellow-ish */
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255, 236, 61, 0.8);
+    transition: width 0.1s linear;
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}

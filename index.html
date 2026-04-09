@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D World Prototype - Genshin Style</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="currency-hud">
+        <span id="primogems">0</span> ✨ Primogems
+    </div>
+
+    <div id="resonance-ui"></div>
+
+    <div id="interact-prompt">F to Interact</div>
+
+    <div id="dialogue-ui">
+        <div id="dialogue-name">NPC Name</div>
+        <div id="dialogue-text">Dialogue text goes here...</div>
+        <div id="dialogue-hint">Press F to continue</div>
+    </div>
+
+    <div id="inventory-ui">
+        <h2>Bag</h2>
+        <div id="bag-items">
+            <div class="bag-item" id="apple-item">🍎 Apples: <span id="apple-count">0</span> (Click to use)</div>
+        </div>
+        <div class="close-hint">Press B to close</div>
+    </div>
+
+    <div id="minimap-border"></div>
+    <div id="map-ui">
+        <h1>World Map</h1>
+        <div id="map-container">
+            <!-- Rendered by camera -->
+        </div>
+        <p>Press M to Close</p>
+    </div>
+    <div id="info">1-4: Switch | WASD: Move | Shift: Sprint | Click: ATK | E/Q: Skill | F: Pick | B: Bag | M: Map</div>
+    
+    <div id="party-ui">
+        <div class="party-slot active" id="slot-0">1</div>
+        <div class="party-slot" id="slot-1">2</div>
+        <div class="party-slot" id="slot-2">3</div>
+        <div class="party-slot" id="slot-3">4</div>
+    </div>
+
+    <div id="combat-ui">
+        <div class="skill-btn" id="burst-btn">Q
+            <div class="overlay" id="burst-energy"></div>
+        </div>
+        <div class="skill-btn" id="skill-btn">E
+            <div class="overlay" id="skill-cooldown"></div>
+        </div>
+        <div class="skill-btn main-atk" id="attack-btn">ATK</div>
+    </div>
+
+    <div id="player-hp-container">
+        <div id="player-hp-bar"></div>
+        <div id="player-name">Lv. 90 Character</div>
+    </div>
+
+    <div id="stamina-container">
+        <div id="stamina-bar"></div>
+    </div>
+    <canvas id="game-canvas"></canvas>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
