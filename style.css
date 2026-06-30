@@ -157,7 +157,8 @@ body {
     height: 80vh;
     border: 5px solid #aa8800;
     border-radius: 10px;
-    background: #222;
+    background: transparent;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
 }
 
 #info {

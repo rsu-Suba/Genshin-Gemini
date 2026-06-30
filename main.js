@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
 // --- CONFIGURATION ---
-const WORLD_SIZE = 500;
-const TERRAIN_RESOLUTION = 120;
-const WATER_LEVEL = 1.5;
+const WORLD_SIZE = 2000;
+const TERRAIN_RESOLUTION = 2;
+const WATER_LEVEL = 50;
 const STAMINA_MAX = 100;
 const PLAYER_MAX_HP = 1000;
 
@@ -212,9 +212,14 @@ function checkResonance() {
 function switchChar(idx) {
     if (idx === activeIdx || isDialogueOpen) return;
     activeIdx = idx;
-    const newColor = CHARACTERS[idx].color;
+    const char = CHARACTERS[idx];
+    const newColor = char.color;
     [playerHumanoid.torso, playerHumanoid.head, playerHumanoid.leftArm.children[0], playerHumanoid.rightArm.children[0], playerHumanoid.leftLeg.children[0], playerHumanoid.rightLeg.children[0]]
         .forEach(m => m.material.color.setHex(newColor));
+    
+    // Update UI Name
+    document.querySelector('#player-name').innerText = `Lv. 90 ${char.name}`;
+    
     document.querySelectorAll('.party-slot').forEach((s, i) => s.classList.toggle('active', i === idx));
     spawnVFX(playerGroup.position, 2, newColor, 0.3);
 }
@@ -420,6 +425,7 @@ function animate() {
     if (!isMapOpen) {
         renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
         renderer.render(scene, camera);
+
         renderer.setScissorTest(true);
         renderer.setScissor(24, window.innerHeight - 174, 150, 150);
         renderer.setViewport(24, window.innerHeight - 174, 150, 150);
@@ -427,18 +433,28 @@ function animate() {
         renderer.render(scene, minimapCamera);
         renderer.setScissorTest(false);
     } else {
+        // Map Render Logic - DISABLE FOG
+        const prevFog = scene.fog;
+        scene.fog = null;
+
         const mSize = Math.min(window.innerWidth, window.innerHeight) * 0.8;
         renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
         renderer.setScissorTest(true);
         renderer.setScissor((window.innerWidth - mSize)/2, (window.innerHeight - mSize)/2, mSize, mSize);
         renderer.setViewport((window.innerWidth - mSize)/2, (window.innerHeight - mSize)/2, mSize, mSize);
+
         mapCamera.position.set(playerGroup.position.x, 200, playerGroup.position.z);
         renderer.render(scene, mapCamera);
-        renderer.setScissorTest(false);
-    }
-}
 
-// Global Event Listeners
+        renderer.setScissorTest(false);
+        scene.fog = prevFog; // RESTORE FOG
+    }
+    }
+
+    // Set initial name
+    document.querySelector('#player-name').innerText = `Lv. 90 ${CHARACTERS[0].name}`;
+
+    // Global Event Listeners
 window.keys = {};
 window.addEventListener('keydown', (e) => {
     window.keys[e.code] = true;
